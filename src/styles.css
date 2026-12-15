@@ -1,8 +1,154 @@
+:root {
+  --cell: 18px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #14181f;
+  color: #e6edf3;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
 .App {
-  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 16px;
+}
+
+.App-header {
   text-align: center;
 }
 
-pre {
-  line-height: 0.3em;
+.App-header h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  letter-spacing: 2px;
 }
+
+.App-header p {
+  margin: 0;
+  color: #9aa4b2;
+  font-size: 14px;
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.status-win {
+  color: #34d399;
+}
+
+.status-lose {
+  color: #f87171;
+}
+
+.board-wrap {
+  overflow: auto;
+  max-width: 100%;
+  border-radius: 6px;
+  border: 3px solid #0b0e12;
+  background: #0b0e12;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.cell-floor {
+  background: #2b3240;
+}
+
+.cell-wall {
+  background: linear-gradient(160deg, #6d7684 0%, #3c424e 100%);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.18),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.cell-box {
+  background: linear-gradient(135deg, #d0954f 0%, #a76d2e 100%);
+  box-shadow: inset 0 0 0 2px #7c4e1e;
+}
+
+.cell-box::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid rgba(124, 78, 30, 0.9);
+}
+
+.cell-player {
+  background: radial-gradient(
+    circle at 32% 30%,
+    #bfdbfe 0%,
+    #3b82f6 55%,
+    #1d4ed8 100%
+  );
+  border-radius: 50%;
+  box-shadow: inset -2px -3px 4px rgba(0, 0, 0, 0.35),
+    0 0 8px rgba(59, 130, 246, 0.75);
+}
+
+.cell-monster {
+  background: radial-gradient(
+    circle at 32% 30%,
+    #fecaca 0%,
+    #ef4444 55%,
+    #b91c1c 100%
+  );
+  border-radius: 44% 44% 48% 48%;
+  box-shadow: inset -2px -3px 4px rgba(0, 0, 0, 0.35),
+    0 0 8px rgba(239, 68, 68, 0.75);
+}
+
+.cell-bomb {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #6b7280 0%,
+    #111827 60%,
+    #030712 100%
+  );
+  border-radius: 50%;
+  box-shadow: inset -2px -3px 4px rgba(0, 0, 0, 0.7);
+}
+
+.cell-bomb::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  background: #d97706;
+  transform: translateX(-50%) rotate(-20deg);
+}
+
+.cell-flame {
+  background: radial-gradient(circle, #fef08a 0%, #fb923c 50%, #dc2626 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(251, 146, 60, 0.9);
+}
+
